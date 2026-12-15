@@ -65,7 +65,6 @@ val bouncycastleVersion = "1.87"
 val micrometerOtelBridgeVersion = "1.8.0"
 val micrometerPrometheusVersion = "1.18.0"
 val mapStructVersion = "1.6.3"
-val commonsLang3Version = "3.22.0"
 val commonsFileUploadVersion = "1.6.0"
 val httpClientVersion = "5.6.6"
 val httpCoreVersion = "5.5.1"
@@ -105,10 +104,7 @@ dependencies {
     implementation("org.apache.kafka:kafka-clients:$kafkaClientVersion") {
         exclude(group = "org.xerial.snappy", module = "snappy-java")
     }
-    implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:$springDocOpenApiVersion") {
-        exclude(group = "org.apache.commons", module = "commons-lang3")
-    }
-    implementation("org.apache.commons:commons-lang3:$commonsLang3Version")
+    implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:$springDocOpenApiVersion")
     implementation ("org.bouncycastle:bcprov-jdk18on:$bouncycastleVersion")
     implementation("commons-fileupload:commons-fileupload:$commonsFileUploadVersion")
     implementation("org.openapitools:jackson-databind-nullable:$openApiToolsVersion")
