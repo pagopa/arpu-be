@@ -60,7 +60,7 @@ val springDocOpenApiVersion = "3.3.0"
 val openApiToolsVersion = "0.2.13"
 val javaJwtVersion = "4.6.2"
 val jwksRsaVersion = "0.24.2"
-val wiremockVersion = "3.13.2"
+val wiremockVersion = "3.13.3"
 val bouncycastleVersion = "1.87"
 val micrometerOtelBridgeVersion = "1.8.0"
 val micrometerPrometheusVersion = "1.18.0"
@@ -77,6 +77,7 @@ val springCloudDepsVersion = "2025.1.3"
 // CVE Security dependencies
 val jackson2DatabindVersion = "2.22.3"
 val snappyJavaVersion = "1.1.10.9"
+val lz4JavaVersion = "1.11.4"
 
 dependencyManagement {
     imports {
@@ -103,6 +104,7 @@ dependencies {
     }
     implementation("org.apache.kafka:kafka-clients:$kafkaClientVersion") {
         exclude(group = "org.xerial.snappy", module = "snappy-java")
+        exclude(group = "at.yawk.lz4", module = "lz4-java")
     }
     implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:$springDocOpenApiVersion")
     implementation ("org.bouncycastle:bcprov-jdk18on:$bouncycastleVersion")
@@ -116,6 +118,7 @@ dependencies {
     // CVE Security dependencies
     implementation("com.fasterxml.jackson.core:jackson-databind:$jackson2DatabindVersion")
     implementation("org.xerial.snappy:snappy-java:$snappyJavaVersion")
+    implementation("at.yawk.lz4:lz4-java:$lz4JavaVersion")
 
     compileOnly("org.projectlombok:lombok")
     annotationProcessor("org.projectlombok:lombok")
