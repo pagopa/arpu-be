@@ -71,8 +71,9 @@ val httpCoreVersion = "5.5.1"
 val kafkaAppender = "0.2.0-RC2"
 val kafkaClientVersion = "4.4.0"
 val podamVersion = "8.0.2.RELEASE"
+val jackson2CoreVersion = "2.23.1"
 
-val springCloudDepsVersion = "2025.1.3"
+val springCloudDepsVersion = "2026.0.0"
 
 // CVE Security dependencies
 val jackson2DatabindVersion = "2.22.3"
@@ -114,6 +115,7 @@ dependencies {
     // validation token jwt
     implementation("com.auth0:java-jwt:$javaJwtVersion")
     implementation("com.auth0:jwks-rsa:$jwksRsaVersion")
+    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:${jackson2CoreVersion}") // remove me once com.auth0:java-jwt will remove support for jackson 2 (expected on versions >= 5.0.0)
 
     // CVE Security dependencies
     implementation("com.fasterxml.jackson.core:jackson-databind:$jackson2DatabindVersion")
