@@ -302,7 +302,7 @@ tasks.register<org.openapitools.generator.gradle.plugin.tasks.GenerateTask>("ope
             "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
         )
     )
-    library.set("resttemplate")
+    library.set("restclient")
 }
 
 
@@ -348,7 +348,7 @@ tasks.register<org.openapitools.generator.gradle.plugin.tasks.GenerateTask>("ope
             "Resource" to "org.springframework.core.io.Resource"
         )
     )
-    library.set("resttemplate")
+    library.set("restclient")
 }
 
 tasks.register<org.openapitools.generator.gradle.plugin.tasks.GenerateTask>("openApiGenerateGOOGLERECAPTCHA") {
@@ -381,5 +381,5 @@ tasks.register<org.openapitools.generator.gradle.plugin.tasks.GenerateTask>("ope
             "additionalModelTypeAnnotations" to "@lombok.SuperBuilder(toBuilder = true)"
         )
     )
-    library.set("resttemplate")
+    library.set("restclient")
 }

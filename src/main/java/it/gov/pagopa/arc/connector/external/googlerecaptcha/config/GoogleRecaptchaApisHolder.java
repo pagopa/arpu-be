@@ -1,19 +1,16 @@
 package it.gov.pagopa.arc.connector.external.googlerecaptcha.config;
 
-import it.gov.pagopa.arc.config.rest.RestTemplateConfig;
 import it.gov.pagopa.google.recaptcha.generated.ApiClient;
-import it.gov.pagopa.google.recaptcha.generated.BaseApi;
 import it.gov.pagopa.google.recaptcha.client.generated.GoogleRecaptchaApi;
-import org.springframework.boot.restclient.RestTemplateBuilder;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 
 @Service
 public class GoogleRecaptchaApisHolder {
 
     private final GoogleRecaptchaApi googleRecaptchaApi;
 
-    public GoogleRecaptchaApisHolder(GoogleRecaptchaApiClientConfig clientConfig, RestTemplateBuilder restTemplateBuilder) {
+    public GoogleRecaptchaApisHolder(GoogleRecaptchaApiClientConfig clientConfig, RestClient.Builder restClientBuilder) {
         RestTemplate restTemplate = restTemplateBuilder.build();
         ApiClient apiClient = new ApiClient(restTemplate);
         apiClient.setBasePath(clientConfig.getBaseUrl());
