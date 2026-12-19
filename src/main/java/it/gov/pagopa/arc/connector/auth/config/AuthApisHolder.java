@@ -23,7 +23,7 @@ public class AuthApisHolder {
         JsonMapper jsonMapper
     ) {
         RestClient restClient = clientConfig.buildRestClient(restClientBuilder,
-                new HttpClientErrorJsonBodyHandler<>(jsonMapper, "PU-AUTH", AuthErrorDTO.class, PuAuthErrorDTOMapper::map));
+                new HttpClientErrorJsonBodyHandler<>(jsonMapper, "AUTH", AuthErrorDTO.class, PuAuthErrorDTOMapper::map));
         ApiClient apiClient = new ApiClient(restClient);
         apiClient.setBasePath(clientConfig.getBaseUrl());
         apiClient.setBearerToken(bearerTokenHolder::get);

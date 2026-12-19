@@ -16,7 +16,7 @@ import org.springframework.web.client.RestClient;
 public class RestClientConfig {
 
   @Bean
-  @ConfigurationProperties(prefix = "rest.defaults")
+  @ConfigurationProperties(prefix = "rest-client.defaults")
   public HttpClientConfig defaultHttpClientConfig(){
     return new HttpClientConfig();
   }

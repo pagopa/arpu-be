@@ -28,7 +28,7 @@ public class CitizenApisHolder {
             JsonMapper jsonMapper
     ) {
         RestClient restClient = clientConfig.buildRestClient(restClientBuilder,
-                new HttpClientErrorJsonBodyHandler<>(jsonMapper, "PU-CITIZEN", ErrorDTO.class, CitizenErrorDTOMapper::map));
+                new HttpClientErrorJsonBodyHandler<>(jsonMapper, "CITIZEN", ErrorDTO.class, CitizenErrorDTOMapper::map));
         ApiClient apiClient = new ApiClient(restClient);
         apiClient.setBasePath(clientConfig.getBaseUrl());
         apiClient.setBearerToken(bearerTokenHolder::get);
