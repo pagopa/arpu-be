@@ -3,13 +3,11 @@ package it.gov.pagopa.arc.connector.citizen.config;
 import it.gov.pagopa.arc.config.rest.HttpClientErrorJsonBodyHandler;
 import it.gov.pagopa.arc.connector.citizen.mapper.CitizenErrorDTOMapper;
 import it.gov.pagopa.pu.citizen.generated.ApiClient;
-import it.gov.pagopa.pu.citizen.generated.BaseApi;
 import it.gov.pagopa.pu.citizen.client.generated.*;
 import it.gov.pagopa.pu.citizen.dto.generated.ErrorDTO;
 import jakarta.annotation.PreDestroy;
-import org.springframework.boot.restclient.RestTemplateBuilder;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 import tools.jackson.databind.json.JsonMapper;
 
 @Service
@@ -26,18 +24,14 @@ public class CitizenApisHolder {
 
     public CitizenApisHolder(
             CitizenApiClientConfig clientConfig,
-            RestTemplateBuilder restTemplateBuilder,
+            RestClient.Builder restClientBuilder,
             JsonMapper jsonMapper
     ) {
-        RestTemplate restTemplate = restTemplateBuilder.build();
-        ApiClient apiClient = new ApiClient(restTemplate);
+        RestClient restClient = clientConfig.buildRestClient(restClientBuilder,
+                new HttpClientErrorJsonBodyHandler<>(jsonMapper, "CITIZEN", ErrorDTO.class, CitizenErrorDTOMapper::map));
+        ApiClient apiClient = new ApiClient(restClient);
         apiClient.setBasePath(clientConfig.getBaseUrl());
         apiClient.setBearerToken(bearerTokenHolder::get);
-        apiClient.setMaxAttemptsForRetry(Math.max(1, clientConfig.getMaxAttempts()));
-        apiClient.setWaitTimeMillis(clientConfig.getWaitTimeMillis());
-        restTemplate.setErrorHandler(new HttpClientErrorJsonBodyHandler<>(jsonMapper, "PU-CITIZEN", clientConfig.isPrintBodyWhenError(),
-                ErrorDTO.class, CitizenErrorDTOMapper::map)
-        );
 
         this.organizationApi = new OrganizationApi(apiClient);
         this.debtPositionTypeOrgApi = new DebtPositionTypeOrgApi(apiClient);
@@ -82,7 +76,7 @@ public class CitizenApisHolder {
         return getApi(accessToken, installmentApi);
     }
 
-    private <T extends BaseApi> T getApi(String accessToken, T api) {
+    private <T> T getApi(String accessToken, T api) {
         bearerTokenHolder.set(accessToken);
         return api;
     }

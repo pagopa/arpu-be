@@ -1,27 +1,20 @@
 package it.gov.pagopa.arc.connector.external.googlerecaptcha.config;
 
-import it.gov.pagopa.arc.config.rest.RestTemplateConfig;
-import it.gov.pagopa.google.recaptcha.generated.ApiClient;
-import it.gov.pagopa.google.recaptcha.generated.BaseApi;
+import it.gov.pagopa.arc.config.rest.HttpClientErrorJsonBodyHandler;
 import it.gov.pagopa.google.recaptcha.client.generated.GoogleRecaptchaApi;
-import org.springframework.boot.restclient.RestTemplateBuilder;
+import it.gov.pagopa.google.recaptcha.generated.ApiClient;
 import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 
 @Service
 public class GoogleRecaptchaApisHolder {
 
     private final GoogleRecaptchaApi googleRecaptchaApi;
 
-    public GoogleRecaptchaApisHolder(GoogleRecaptchaApiClientConfig clientConfig, RestTemplateBuilder restTemplateBuilder) {
-        RestTemplate restTemplate = restTemplateBuilder.build();
-        ApiClient apiClient = new ApiClient(restTemplate);
+    public GoogleRecaptchaApisHolder(GoogleRecaptchaApiClientConfig clientConfig, RestClient.Builder restClientBuilder) {
+        RestClient restClient = clientConfig.buildRestClient(restClientBuilder, HttpClientErrorJsonBodyHandler.statusOnly("GOOGLE-RECAPTCHA"));
+        ApiClient apiClient = new ApiClient(restClient);
         apiClient.setBasePath(clientConfig.getBaseUrl());
-        apiClient.setMaxAttemptsForRetry(Math.max(1, clientConfig.getMaxAttempts()));
-        apiClient.setWaitTimeMillis(clientConfig.getWaitTimeMillis());
-        if (clientConfig.isPrintBodyWhenError()) {
-            restTemplate.setErrorHandler(RestTemplateConfig.bodyPrinterWhenError("GOOGLE-RECAPTCHA"));
-        }
 
         this.googleRecaptchaApi = new GoogleRecaptchaApi(apiClient);
     }
@@ -31,7 +24,7 @@ public class GoogleRecaptchaApisHolder {
         return getApi(googleRecaptchaApi);
     }
 
-    private <T extends BaseApi> T getApi(T api) {
+    private <T> T getApi(T api) {
         return api;
     }
 }
